@@ -1,0 +1,10 @@
+{
+  "name": "38grados-personality-access",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,1 @@
+`logo-38grados.png` es el archivo original proporcionado por el usuario: 38° Lab, Innovación y desarrollo. Se utiliza desde `src/config.js`. El CSS oculta únicamente los márgenes blancos de su presentación, sin modificar el archivo ni deformar el logotipo.
