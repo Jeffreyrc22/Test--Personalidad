@@ -22,7 +22,7 @@ El build genera archivos estáticos en `dist/`.
 ## Integración pendiente
 
 - Adjuntar la captura de referencia para verificar la fidelidad visual; solo se recibió el texto de requisitos.
-- Proporcionar el código del test. Sustituir `startTest = null` en `src/config.js` por una función asíncrona que reciba `{ firstName, lastName, email, phone, jobTitle, company }`, conserve esos datos mediante el mecanismo del test y navegue a su primera pregunta. Debe rechazar la promesa si falla.
+- Proporcionar el código del test. Sustituir `startTest = null` en `src/config.js` por una función asíncrona que reciba `{ firstName, lastName, email, birthDate, jobTitle, company }`, conserve esos datos mediante el mecanismo del test y navegue a su primera pregunta. Debe rechazar la promesa si falla.
 - No existe almacenamiento: la vista previa no persiste ni envía datos personales. Se propone utilizar el estado de sesión del test existente cuando esté disponible; cualquier persistencia adicional debe definirse antes de implementarla.
 
 Título y descripción editables en `src/config.js`. Se incorporó el logotipo 38° Lab proporcionado por el usuario en `assets/logo-38grados.png`, conservando el archivo original y ajustando sus márgenes blancos mediante CSS. El formulario incluye validación accesible, enfoque al primer error, distribución de dos columnas en escritorio y una en móvil, y estado de carga para el futuro adaptador real.

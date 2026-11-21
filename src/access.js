@@ -1,5 +1,5 @@
 import { accessConfig, startTest } from './config.js';
-import { fields, validateField } from './validation.js';
+import { fields, validateField, localDateString } from './validation.js';
 
 document.querySelector('#access-title').textContent = accessConfig.title;
 document.querySelector('#access-description').textContent = accessConfig.description;
@@ -24,6 +24,10 @@ for (const field of fields) {
   wrapper.innerHTML = `<label for="${field.name}">${field.label} <span class="required" aria-hidden="true">*</span></label><input id="${field.name}" name="${field.name}" type="${field.type || 'text'}" autocomplete="${field.autocomplete}" placeholder="${field.placeholder}" maxlength="150" required aria-describedby="${field.name}-error"><p class="error" id="${field.name}-error"></p>`;
   fieldContainer.append(wrapper);
   const input = wrapper.querySelector('input');
+  if (field.type === 'date') {
+    input.max = localDateString();
+    input.addEventListener('focus', () => { input.max = localDateString(); });
+  }
   input.addEventListener('blur', () => showError(input));
   input.addEventListener('input', () => {
     if (input.hasAttribute('aria-invalid')) showError(input);

@@ -2,16 +2,25 @@ export const fields = [
   { name: 'firstName', label: 'Nombre', placeholder: 'Tu nombre', autocomplete: 'given-name' },
   { name: 'lastName', label: 'Apellido', placeholder: 'Tu apellido', autocomplete: 'family-name' },
   { name: 'email', label: 'Correo corporativo', placeholder: 'nombre@empresa.com', type: 'email', autocomplete: 'email' },
-  { name: 'phone', label: 'Celular / Teléfono', placeholder: '+57 300 123 4567', type: 'tel', autocomplete: 'tel' },
+  { name: 'birthDate', label: 'Fecha de nacimiento', placeholder: '', type: 'date', autocomplete: 'bday' },
   { name: 'jobTitle', label: 'Cargo', placeholder: 'Tu cargo', autocomplete: 'organization-title' },
   { name: 'company', label: 'Empresa', placeholder: 'Tu empresa', autocomplete: 'organization' },
 ];
 
-export function validateField(name, rawValue) {
+export function localDateString(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+export function validateField(name, rawValue, today = localDateString()) {
   const value = rawValue.trim();
   if (!value) return 'Completa este campo.';
   if (value.length > 150) return 'Usa un máximo de 150 caracteres.';
   if (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Ingresa un correo válido, como nombre@empresa.com.';
-  if (name === 'phone' && (!/^\+?[\d\s().-]+$/.test(value) || !/^\d{7,15}$/.test(value.replace(/\D/g, '')))) return 'Ingresa un teléfono válido de 7 a 15 dígitos.';
+  if (name === 'birthDate') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return 'Ingresa una fecha de nacimiento válida.';
+    const date = new Date(`${value}T00:00:00Z`);
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return 'Ingresa una fecha de nacimiento válida.';
+    if (value > today) return 'La fecha de nacimiento no puede estar en el futuro.';
+  }
   return '';
 }
