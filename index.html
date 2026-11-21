@@ -1,28 +1,13 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Descubre tu perfil de personalidad con 38 Grados.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Descubre tu perfil de personalidad con 38 Grados." />
   <title>Test de personalidad · 38 Grados</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="src/access.js"></script>
 </head>
 <body>
-  <main>
-    <section class="access-card" aria-labelledby="access-title">
-      <header>
-        <div class="brand" id="brand" aria-label="38 Grados">38 GRADOS</div>
-        <span class="badge">ACCESO EXCLUSIVO</span>
-        <h1 id="access-title"></h1>
-        <p class="description" id="access-description"></p>
-      </header>
-      <form id="access-form" novalidate>
-        <div class="fields" id="fields"></div>
-        <button type="submit" id="submit-button"><span class="spinner" hidden aria-hidden="true"></span><span id="button-label">Comenzar test →</span></button>
-        <p id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

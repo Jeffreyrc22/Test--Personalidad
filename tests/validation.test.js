@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fields, validateField } from '../src/validation.js';
+import { fields, validateField } from '../src/validation.ts';
 test('all six fields reject whitespace and excessive length', () => {
   assert.equal(fields.length, 6);
   for (const { name } of fields) {

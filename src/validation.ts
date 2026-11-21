@@ -1,4 +1,6 @@
-export const fields = [
+export type FieldName = 'firstName' | 'lastName' | 'email' | 'birthDate' | 'jobTitle' | 'company';
+export type Profile = Record<FieldName, string>;
+export const fields: { name: FieldName; label: string; placeholder: string; autocomplete: string; type?: string }[] = [
   { name: 'firstName', label: 'Nombre', placeholder: 'Tu nombre', autocomplete: 'given-name' },
   { name: 'lastName', label: 'Apellido', placeholder: 'Tu apellido', autocomplete: 'family-name' },
   { name: 'email', label: 'Correo corporativo', placeholder: 'nombre@empresa.com', type: 'email', autocomplete: 'email' },
@@ -11,7 +13,7 @@ export function localDateString(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-export function validateField(name, rawValue, today = localDateString()) {
+export function validateField(name: FieldName, rawValue: string, today = localDateString()) {
   const value = rawValue.trim();
   if (!value) return 'Completa este campo.';
   if (value.length > 150) return 'Usa un máximo de 150 caracteres.';
