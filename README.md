@@ -1,38 +1,48 @@
-# Acceso · 38 Grados
+# 38° Lab — Test de personalidad
 
-Implementación local en HTML, CSS y JavaScript sin dependencias. El repositorio remoto estaba vacío al clonarlo: no existía framework, rutas, preguntas, logotipo ni mecanismo de almacenamiento que conservar.
+Pantalla de acceso responsive con React, Vite y TypeScript. El formulario solicita nombre, apellido, correo corporativo, fecha de nacimiento, cargo y empresa. Incluye validación accesible y estados de foco, error y procesamiento.
 
-## Ejecución
+## Requisitos y ejecución
 
-Con Node.js 22 o posterior:
+Node.js 22.12 o posterior y npm.
 
 ```sh
+npm ci
 npm run dev
-```
-
-Abrir http://127.0.0.1:5173. No se requiere instalar dependencias.
-
-```sh
+npm run lint
 npm test
 npm run build
+npm run preview
 ```
 
-El build genera archivos estáticos en `dist/`.
+Vite muestra la URL local al iniciar. Para otro puerto: `npm run dev -- --port 5175`.
+El build genera `dist/`; su contenido se puede servir desde un hosting estático. No requiere un servidor Node en producción.
+
+## Estructura
+
+- `src/App.tsx`: pantalla y comportamiento del formulario.
+- `src/validation.ts`: definición de campos, tipos y validaciones.
+- `src/config.ts`: textos, logo y adaptador de inicio del test.
+- `styles.css`: estilos responsive y accesibilidad visual.
+- `assets/`: imágenes originales de la marca.
+- `tests/`: pruebas de validación.
+- `.github/workflows/ci.yml`: lint, pruebas y compilación para PR y ramas de trabajo.
 
 ## Integración pendiente
 
-- Adjuntar la captura de referencia para verificar la fidelidad visual; solo se recibió el texto de requisitos.
-- Proporcionar el código del test. Sustituir `startTest = null` en `src/config.js` por una función asíncrona que reciba `{ firstName, lastName, email, phone, jobTitle, company }`, conserve esos datos mediante el mecanismo del test y navegue a su primera pregunta. Debe rechazar la promesa si falla.
-- No existe almacenamiento: la vista previa no persiste ni envía datos personales. Se propone utilizar el estado de sesión del test existente cuando esté disponible; cualquier persistencia adicional debe definirse antes de implementarla.
+`startTest` es `null`: el código de preguntas y el almacenamiento todavía no están disponibles. No se persisten ni envían datos personales. Al enviar datos válidos, la interfaz informa esta limitación.
 
-Título y descripción editables en `src/config.js`. Se incorporó el logotipo 38° Lab proporcionado por el usuario en `assets/logo-38grados.png`, conservando el archivo original y ajustando sus márgenes blancos mediante CSS. El formulario incluye validación accesible, enfoque al primer error, distribución de dos columnas en escritorio y una en móvil, y estado de carga para el futuro adaptador real.
+Para conectar el test, implementar en `src/config.ts` una función asíncrona que reciba `{ firstName, lastName, email, birthDate, jobTitle, company }`, conserve el perfil mediante el mecanismo autorizado del test y abra su primera pregunta. `birthDate` usa `YYYY-MM-DD`. Rechazar la promesa si falla el proceso.
 
-Rama de desarrollo: `feature/acceso-38grados`. Subir el código a GitHub no despliega automáticamente el sitio.
+## Flujo de contribución
 
-## Ajuste visual y verificación
+- `main`: producción. Promover únicamente versiones verificadas y desplegadas mediante PR.
+- `integracion`: integración y staging.
+- Crear `feature/nombre-de-la-task` desde `integracion`; usar `bugfix/` o `hotfix/` según corresponda.
+- No hacer push directo a `main` ni `integracion`.
+- Usar Conventional Commits: `feat(acceso): agregar validacion de fecha`.
+- Abrir PR hacia `integracion` con objetivo, identificador de tarea y evidencia.
+- Obtener al menos una aprobación de un desarrollador o líder técnico antes del merge.
+- Ejecutar lint, pruebas y build. Mantener el lockfile para instalaciones reproducibles.
 
-Se ajustó la implementación existente a una tarjeta de 520 px, radio de 24 px y padding horizontal de 46 px. El encabezado muestra únicamente el último logotipo proporcionado, centrado en un espacio de 72 × 78 px; sus márgenes blancos se ocultan con CSS sin reducir la resolución del archivo. `assets/logo-38grados.png` también se usa como fondo centrado con `cover` y una capa blanca para reducir la competencia visual. El banner alternativo se conserva como recurso, pero no se muestra. Si se dispone de una imagen corporativa distinta para fondo, debe reemplazarse esa referencia en `styles.css`.
-
-Se eliminó el aviso permanente de vista previa. Al enviar datos válidos se informa que falta conectar el test, sin guardar ni enviar información.
-
-Verificado en navegador a 1440 px y en móvil a 390 y 320 px: dos columnas en escritorio, una en móvil, sin desbordamiento horizontal, errores de campos vacíos y mensaje de integración pendiente. Consola sin errores ni advertencias durante la revisión. Las tres pruebas automatizadas y el build pasan. La comparación con las capturas de Xertica queda pendiente porque no están disponibles en los adjuntos recibidos.
+El historial previo a la adopción de la guía se conserva. La rama inicial `main` es una base histórica, no evidencia de despliegue productivo. El test aún no está listo para producción.
