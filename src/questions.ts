@@ -3,8 +3,6 @@ export type Question = { topic: string; text: string; options: { text: string; p
 function question(topic: string, text: string, options: [Temperament, string][]): Question {
   return { topic, text, options: options.map(([profile, text]) => ({ profile, text })) };
 }
-// Text transcribed from the supplied screenshots. Classification is an explicit
-// implementation assumption, not a recovered scoring key from the original test.
 export const questions: Question[] = [
   question('Gestión de bloqueos en un sprint', 'Durante la implementación técnica de una migración a Google Workspace, un error imprevisto detiene el avance. ¿Cuál es tu reacción espontánea?', [
     ['colerico', 'Tomo el control de inmediato, reasigno tareas urgentes y decido la ruta de solución sin esperar consenso para no perder tiempo.'],
