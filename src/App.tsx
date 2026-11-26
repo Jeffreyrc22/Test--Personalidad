@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { accessConfig, startTest, type StartTest } from './config';
 import { fields, localDateString, validateField, type FieldName, type Profile } from './validation';
+import Assessment from './Assessment';
 
 const emptyProfile: Profile = { firstName: '', lastName: '', email: '', birthDate: '', jobTitle: '', company: '' };
 
@@ -11,6 +12,7 @@ export default function App({ onStart = startTest }: { onStart?: StartTest | nul
   const [busy, setBusy] = useState(false);
   const [today, setToday] = useState(localDateString);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [participant, setParticipant] = useState<Profile | null>(null);
   const submitting = useRef(false);
   const inputs = useRef<Partial<Record<FieldName, HTMLInputElement | null>>>({});
 
@@ -31,7 +33,7 @@ export default function App({ onStart = startTest }: { onStart?: StartTest | nul
       return;
     }
     if (!onStart) {
-      setStatus('Tus datos son válidos. No es posible comenzar todavía: falta integrar el test de personalidad. No se ha guardado ni enviado información.');
+      setParticipant(profile);
       return;
     }
     submitting.current = true;
@@ -41,6 +43,8 @@ export default function App({ onStart = startTest }: { onStart?: StartTest | nul
     catch { setStatus('No pudimos iniciar el test. Inténtalo de nuevo.'); }
     finally { submitting.current = false; setBusy(false); }
   }
+
+  if (participant) return <Assessment participant={participant} onRestart={() => { setParticipant(null); setValues(emptyProfile); setStatus(''); }} />;
 
   return <main>
     <section className="access-card" aria-labelledby="access-title">
