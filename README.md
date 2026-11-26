@@ -30,13 +30,13 @@ El build genera `dist/`; su contenido se puede servir desde un hosting estático
 
 ## Cuestionario y resultados
 
-Al validar el formulario se abre el cuestionario de 16 preguntas transcritas de las capturas proporcionadas. Permite retroceder y cambiar respuestas, consultar resultados, copiar un informe y usar la impresión del navegador para guardar un PDF. Los datos permanecen en memoria; no hay almacenamiento ni envío automático. Recargar reinicia la evaluación.
+Al validar el formulario se abre el cuestionario de 16 preguntas. Permite retroceder y cambiar respuestas, consultar resultados, copiar un informe y usar la impresión del navegador para guardar un PDF. Los datos permanecen en memoria; no hay almacenamiento ni envío automático. Recargar reinicia la evaluación.
 
-Cada respuesta suma un punto al temperamento asociado en `src/questions.ts`. La asociación se hizo por el contenido de cada opción; no se recuperó del código original. Los textos de `src/profiles.ts` y las reglas de puntuación fueron proporcionados por el usuario. Total: 16 puntos, porcentajes exactos con hasta dos decimales. Se muestra complemento solo cuando el segundo puntaje está a uno o dos puntos del dominante.
+Cada respuesta suma un punto al temperamento asociado en `src/questions.ts`. Los textos de los cuatro perfiles se definen en `src/profiles.ts`. La clave de asociación entre opciones y temperamentos requiere revisión antes de producción. Total: 16 puntos, porcentajes exactos con hasta dos decimales. Se muestra complemento solo cuando el segundo puntaje está a uno o dos puntos del dominante.
 
 Desempate: mayor puntuación entre los empatados en las preguntas 1, 4, 9 y 13; luego mayor puntuación en el bloque de problemas/decisiones (1 y 9). Si persiste, se presenta una pregunta adicional limitada a los perfiles finalistas. No añade puntos ni altera los porcentajes. Todos los perfiles con el mismo segundo puntaje elegible se muestran como complementarios.
 
-`startTest` en `src/config.ts` conserva el adaptador opcional para una integración externa; cuando es `null`, se usa el cuestionario incorporado. Las vistas personal y para Dirección utilizan los textos de perfil suministrados, sin inventar recomendaciones de puestos. Copiar e imprimir requieren una acción explícita del usuario.
+`startTest` en `src/config.ts` conserva el adaptador opcional para una integración externa; cuando es `null`, se usa el cuestionario incorporado. Las vistas personal y para Dirección utilizan los textos de los cuatro perfiles. Copiar e imprimir requieren una acción explícita del usuario.
 
 ## Flujo de contribución
 
