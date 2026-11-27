@@ -28,11 +28,15 @@ El build genera `dist/`; su contenido se puede servir desde un hosting estático
 - `tests/`: pruebas de validación.
 - `.github/workflows/ci.yml`: lint, pruebas y compilación para PR y ramas de trabajo.
 
-## Integración pendiente
+## Cuestionario y resultados
 
-`startTest` es `null`: el código de preguntas y el almacenamiento todavía no están disponibles. No se persisten ni envían datos personales. Al enviar datos válidos, la interfaz informa esta limitación.
+Al validar el formulario se abre el cuestionario de 16 preguntas. Permite retroceder y cambiar respuestas, consultar resultados, copiar un informe y usar la impresión del navegador para guardar un PDF. Los datos permanecen en memoria; no hay almacenamiento ni envío automático. Recargar reinicia la evaluación.
 
-Para conectar el test, implementar en `src/config.ts` una función asíncrona que reciba `{ firstName, lastName, email, birthDate, jobTitle, company }`, conserve el perfil mediante el mecanismo autorizado del test y abra su primera pregunta. `birthDate` usa `YYYY-MM-DD`. Rechazar la promesa si falla el proceso.
+Cada respuesta suma un punto al temperamento asociado en `src/questions.ts`. Los textos de los cuatro perfiles se definen en `src/profiles.ts`. La clave de asociación entre opciones y temperamentos requiere revisión antes de producción. Total: 16 puntos, porcentajes exactos con hasta dos decimales. Se muestra complemento solo cuando el segundo puntaje está a uno o dos puntos del dominante.
+
+Desempate: mayor puntuación entre los empatados en las preguntas 1, 4, 9 y 13; luego mayor puntuación en el bloque de problemas/decisiones (1 y 9). Si persiste, se presenta una pregunta adicional limitada a los perfiles finalistas. No añade puntos ni altera los porcentajes. Todos los perfiles con el mismo segundo puntaje elegible se muestran como complementarios.
+
+`startTest` en `src/config.ts` conserva el adaptador opcional para una integración externa; cuando es `null`, se usa el cuestionario incorporado. Las vistas personal y para Dirección utilizan los textos de los cuatro perfiles. Copiar e imprimir requieren una acción explícita del usuario.
 
 ## Flujo de contribución
 
@@ -45,4 +49,4 @@ Para conectar el test, implementar en `src/config.ts` una función asíncrona qu
 - Obtener al menos una aprobación de un desarrollador o líder técnico antes del merge.
 - Ejecutar lint, pruebas y build. Mantener el lockfile para instalaciones reproducibles.
 
-El historial previo a la adopción de la guía se conserva. La rama inicial `main` es una base histórica, no evidencia de despliegue productivo. El test aún no está listo para producción.
+El historial previo a la adopción de la guía se conserva. La rama inicial `main` es una base histórica, no evidencia de despliegue productivo.

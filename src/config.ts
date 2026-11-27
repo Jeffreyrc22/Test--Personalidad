@@ -6,8 +6,6 @@ export const accessConfig = {
   logoUrl,
 };
 
-// Connect the existing test here when its source becomes available. The adapter
-// must preserve the profile using its existing mechanism and open question one.
-// No personal data is persisted or sent by this preview.
+// Optional external adapter. null uses the built-in, in-memory questionnaire.
 export type StartTest = (profile: Profile) => Promise<void>;
 export const startTest: StartTest | null = null;
