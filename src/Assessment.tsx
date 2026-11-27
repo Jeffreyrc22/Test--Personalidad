@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Profile } from './validation';
 import { questions, scoreAnswers, type Temperament } from './questions';
 import { profiles, tieOptions } from './profiles';
+import { saveEvaluation } from './saveEvaluation';
 
 export default function Assessment({ participant, onRestart }: { participant: Profile; onRestart: () => void }) {
   const [step, setStep] = useState(0);
@@ -10,6 +11,9 @@ export default function Assessment({ participant, onRestart }: { participant: Pr
   const [finished, setFinished] = useState(false);
   const [audience, setAudience] = useState<'personal' | 'direction'>('personal');
   const [copyStatus, setCopyStatus] = useState('');
+  const [evaluationId] = useState(() => crypto.randomUUID());
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const saving = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const complete = answers.every(answer => answer !== null);
   const result = complete ? scoreAnswers(answers, tieChoice) : null;
@@ -20,13 +24,22 @@ export default function Assessment({ participant, onRestart }: { participant: Pr
   function next() {
     if (answers[step] === null) return;
     if (step < questions.length - 1) setStep(step + 1);
-    else if (result?.dominant) setFinished(true);
+    else if (result?.dominant) finish();
     else setStep(questions.length);
   }
   function previous() {
     setTieChoice(undefined);
     setStep(Math.max(0, step - 1));
   }
+  async function persist() {
+    if (saving.current || saveStatus === 'saved') return;
+    saving.current = true;
+    setSaveStatus('saving');
+    try { await saveEvaluation(evaluationId, participant, answers, tieChoice); setSaveStatus('saved'); }
+    catch { setSaveStatus('error'); }
+    finally { saving.current = false; }
+  }
+  function finish() { setFinished(true); void persist(); }
   const percent = (points: number) => `${(points / questions.length * 100).toLocaleString('es-CO', { maximumFractionDigits: 2 })}%`;
   const selectedProfile = result?.dominant ? profiles[result.dominant] : null;
   async function copyReport() {
@@ -47,6 +60,10 @@ export default function Assessment({ participant, onRestart }: { participant: Pr
   return <main className="assessment"><div className="assessment-shell">
     <div className="assessment-brand">38° <span>Lab</span><small>Tu estilo de trabajo</small></div>
     {finished && result && selectedProfile ? <>
+      <section className="quiz-card no-print" aria-label="Guardado de la evaluación">
+        <p role="status">{saveStatus === 'saved' ? 'Evaluación guardada para analítica.' : saveStatus === 'saving' ? 'Guardando evaluación…' : 'No se ha confirmado el guardado. Tu resultado sigue disponible en esta sesión.'}</p>
+        {saveStatus === 'error' && <button onClick={persist}>Reintentar guardado</button>}
+      </section>
       <section className="quiz-card result-summary">
         <p className="eyebrow">{participant.firstName} {participant.lastName} · {participant.jobTitle}</p>
         <h1 ref={heading} tabIndex={-1}>Resultado: <span>{selectedProfile.name} ({selectedProfile.element})</span></h1>
@@ -90,9 +107,9 @@ export default function Assessment({ participant, onRestart }: { participant: Pr
             </label>;
           })}
         </fieldset>
-        <div className="quiz-navigation"><button className="secondary" disabled={step === 0} onClick={previous}>← Anterior</button><span>Selecciona la opción más afín a ti</span><button disabled={tieStep ? !tieChoice : answers[step] === null} onClick={tieStep ? () => setFinished(true) : next}>{tieStep || step === questions.length - 1 ? 'Ver resultado →' : 'Siguiente →'}</button></div>
+        <div className="quiz-navigation"><button className="secondary" disabled={step === 0} onClick={previous}>← Anterior</button><span>Selecciona la opción más afín a ti</span><button disabled={tieStep ? !tieChoice : answers[step] === null} onClick={tieStep ? finish : next}>{tieStep || step === questions.length - 1 ? 'Ver resultado →' : 'Siguiente →'}</button></div>
       </section>
-      <p className="memory-note">Tus respuestas permanecen en esta sesión. Al recargar la página, se reinicia la evaluación.</p>
+      <p className="memory-note">Al completar la evaluación se enviarán tus datos, respuestas y resultado para analítica de 38° Lab. Si recargas antes de terminar, perderás el avance.</p>
     </>}
   </div></main>;
 }

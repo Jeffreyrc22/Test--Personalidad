@@ -1,3 +1,7 @@
 dist/
 node_modules/
 access-desktop.png
+.env
+.env.*
+!.env.example
+.secrets/

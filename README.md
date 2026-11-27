@@ -30,7 +30,7 @@ El build genera `dist/`; su contenido se puede servir desde un hosting estático
 
 ## Cuestionario y resultados
 
-Al validar el formulario se abre el cuestionario de 16 preguntas. Permite retroceder y cambiar respuestas, consultar resultados, copiar un informe y usar la impresión del navegador para guardar un PDF. Los datos permanecen en memoria; no hay almacenamiento ni envío automático. Recargar reinicia la evaluación.
+Al validar el formulario se abre el cuestionario de 16 preguntas. Permite retroceder y cambiar respuestas, consultar resultados, copiar un informe y usar la impresión del navegador para guardar un PDF. Al terminar, la aplicación intenta guardar la evaluación mediante la API local de Google Sheets. Informa si el guardado se confirmó o permite reintentar. La configuración y las limitaciones se describen en [Google Sheets](docs/google-sheets.md).
 
 Cada respuesta suma un punto al temperamento asociado en `src/questions.ts`. Los textos de los cuatro perfiles se definen en `src/profiles.ts`. La clave de asociación entre opciones y temperamentos requiere revisión antes de producción. Total: 16 puntos, porcentajes exactos con hasta dos decimales. Se muestra complemento solo cuando el segundo puntaje está a uno o dos puntos del dominante.
 

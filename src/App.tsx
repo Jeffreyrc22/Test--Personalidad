@@ -77,6 +77,7 @@ export default function App({ onStart = startTest }: { onStart?: StartTest | nul
           </div>)}
         </div>
         <button type="submit" disabled={busy}><span className="spinner" hidden={!busy} aria-hidden="true" /><span>{busy ? 'Preparando tu test…' : 'Comenzar test →'}</span></button>
+        <p className="description">Al completar el test, tus datos y respuestas se enviarán a 38° Lab para analizar los resultados.</p>
         <p id="form-status" role="status" aria-live="polite">{status}</p>
       </form>
     </section>
